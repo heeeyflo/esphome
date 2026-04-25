@@ -82,8 +82,11 @@ CONFIG_SCHEMA = cv.All(
             cv.Optional(CONF_MODEL, default=CORE.name): cv.All(
                 cv.string, cv.Length(max=31)
             ),
-            cv.OnlyWith(CONF_ROUTER, "esp32", default=False): cv.All(
-                cv.requires_component("esp32"),
+            cv.Optional(CONF_ROUTER, default=False): cv.All(
+                cv.Any(
+                    cv.requires_component("esp32"),
+                    cv.requires_component("nrf52"),
+                ),
                 cv.boolean,
             ),
             cv.Optional(CONF_ON_JOIN): cv.All(
